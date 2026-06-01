@@ -33,11 +33,11 @@ def home():
         else:
             prediction = "✅ Normal Traffic"
 
-    history.append({
-       "duration": duration,
-       "protocol": "TCP" if protocol == 0 else "UDP",
-       "result": prediction
-    })
+        history.append({
+            "duration": duration,
+            "protocol": "TCP" if protocol == 0 else "UDP",
+            "result": prediction
+        })
 
     attacks = len(
         [x for x in history
