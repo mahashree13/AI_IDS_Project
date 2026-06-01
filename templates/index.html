@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI IDS</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            background: linear-gradient(
+                135deg,
+                #0f2d1f,
+                #173f2e,
+                #1f5d43
+            );
+            padding:40px;
+            color:white;
+        }
+
+        .box{
+            background: rgba(255,255,255,0.08);
+            width:550px;
+            margin:auto;
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 0 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h1{
+            color:#9cffc7;
+        }
+
+        input{
+            width:90%;
+            padding:12px;
+            margin:10px;
+            border:none;
+            border-radius:10px;
+            font-size:15px;
+        }
+
+        button{
+            background:#22c55e;
+            color:white;
+            border:none;
+            padding:12px 22px;
+            border-radius:10px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#16a34a;
+        }
+
+        h2{
+            color:#bbf7d0;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+        }
+
+        th, td{
+            padding:10px;
+            border-bottom:
+            1px solid rgba(
+                255,255,255,0.2
+            );
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>
+🛡️ AI-Based Intrusion Detection System
+</h1>
+
+<form method="POST">
+
+<input
+type="number"
+name="duration"
+placeholder="Duration"
+required>
+
+<input
+type="number"
+name="protocol"
+placeholder="Protocol (0 TCP / 1 UDP)"
+required>
+
+<input
+type="number"
+name="src_bytes"
+placeholder="Source Bytes"
+required>
+
+<input
+type="number"
+name="failed_login"
+placeholder="Failed Login (0 / 1)"
+required>
+
+<button type="submit">
+Predict
+</button>
+
+</form>
+
+<h2>{{ prediction }}</h2>
+
+<h3>Recent Detection History</h3>
+
+<table>
+
+<tr>
+<th>Duration</th>
+<th>Protocol</th>
+<th>Result</th>
+</tr>
+
+{% for item in history %}
+<tr>
+<td>{{ item.duration }}</td>
+<td>{{ item.protocol }}</td>
+<td>{{ item.result }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<h3>Traffic Summary</h3>
+
+<p>Total Checks: {{ total }}</p>
+
+<p>🚨 Attacks: {{ attacks }}</p>
+
+<p>✅ Normal: {{ normal }}</p>
+
+</div>
+
+</body>
+</html>
